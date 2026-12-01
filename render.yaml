@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: aura-disaster-assessment
+    runtime: docker
+    dockerfilePath: ./infra/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AEGIS_ENV
+        value: production
+      - key: AEGIS_SERVE_STATIC
+        value: "true"
+      - key: AEGIS_AUTH_SECRET
+        generateValue: true
+      - key: AEGIS_GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
