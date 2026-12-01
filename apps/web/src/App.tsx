@@ -587,7 +587,7 @@ export function App() {
               aria-current={activeSection === "geospatial" ? "page" : undefined}
               onClick={() => setActiveSection("geospatial")}
             >
-              Post-Mission Map
+              Map View
             </button>
             <button
               type="button"
@@ -700,9 +700,9 @@ export function App() {
 
           {!user && (
             <p className="muted" style={{ margin: 0, fontSize: "0.88rem" }}>
-              Public Viewer Mode active: anyone can inspect missions, analyses, Post-Mission
-              Maps, and Response Plans without signing in. Sign in only to create/upload/analyze
-              missions or submit formal review approvals.
+              Public Viewer Mode active: anyone can inspect missions, Map View, analyses, and
+              Response Plans without signing in. Sign in only to create/upload/analyze missions or
+              submit formal review approvals.
             </p>
           )}
 
@@ -1331,6 +1331,26 @@ export function App() {
                 </div>
               </section>
             )}
+
+            <section className="card" aria-labelledby="home-map-heading">
+              <div className="card-header">
+                <h2 id="home-map-heading">Interactive Map View</h2>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setActiveSection("geospatial")}
+                >
+                  Open Accuracy Check &amp; GeoJSON/CSV Exports
+                </button>
+              </div>
+              <PostMissionMap
+                records={geoSummary?.records ?? []}
+                evaluation={geoSummary?.latest_accuracy_eval ?? null}
+                context={missionContext}
+                selectedDetectionId={selectedGeoDetId}
+                onSelectDetection={setSelectedGeoDetId}
+              />
+            </section>
           </>
         )}
 
@@ -1338,7 +1358,7 @@ export function App() {
           <>
             <section className="card" aria-labelledby="geo-map-heading">
               <div className="card-header">
-                <h2 id="geo-map-heading">Post-Mission Geospatial Map &amp; Exports</h2>
+                <h2 id="geo-map-heading">Map View &amp; Geospatial Exports</h2>
                 <div className="action-row">
                   <button
                     type="button"
@@ -1360,7 +1380,13 @@ export function App() {
               </div>
 
               {!geoSummary ? (
-                <p className="muted">Select a mission to inspect geospatial findings.</p>
+                <PostMissionMap
+                  records={[]}
+                  evaluation={null}
+                  context={null}
+                  selectedDetectionId={null}
+                  onSelectDetection={setSelectedGeoDetId}
+                />
               ) : (
                 <>
                   <dl className="meta-list" style={{ marginBottom: "1rem" }}>
