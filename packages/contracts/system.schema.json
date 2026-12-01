@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis360.local/contracts/system.schema.json",
+  "title": "AEGIS 360 System Contracts",
+  "type": "object",
+  "definitions": {
+    "HealthResponse": {
+      "type": "object",
+      "required": ["status", "service", "version", "stage", "worker_ready", "timestamp_utc"],
+      "properties": {
+        "status": { "type": "string", "enum": ["ok", "degraded"] },
+        "service": { "type": "string" },
+        "version": { "type": "string" },
+        "stage": { "type": "integer", "minimum": 1 },
+        "worker_ready": { "type": "boolean" },
+        "timestamp_utc": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "CapabilityItem": {
+      "type": "object",
+      "required": ["id", "name", "stage", "implemented", "mode", "notes"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "stage": { "type": "integer", "minimum": 1 },
+        "implemented": { "type": "boolean" },
+        "mode": { "type": "string", "enum": ["live", "planned"] },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "CapabilitiesResponse": {
+      "type": "object",
+      "required": ["current_stage", "capabilities"],
+      "properties": {
+        "current_stage": { "type": "integer", "minimum": 1 },
+        "capabilities": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/CapabilityItem" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

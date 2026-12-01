@@ -1,0 +1,24 @@
+services:
+  aegis360:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      AEGIS_ENV: production
+      # Replace with a strong 32+ char random secret before running in production
+      AEGIS_AUTH_SECRET: "${AEGIS_AUTH_SECRET:?Set AEGIS_AUTH_SECRET (>=32 chars) in environment}"
+      AEGIS_CORS_ORIGINS: "${AEGIS_CORS_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}"
+      AEGIS_SERVE_STATIC: "true"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+    volumes:
+      - aegis_data:/app/data
+      - aegis_uploads:/app/uploads
+      - aegis_outputs:/app/outputs
+    restart: unless-stopped
+
+volumes:
+  aegis_data:
+  aegis_uploads:
+  aegis_outputs:

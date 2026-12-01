@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis360.local/contracts/analysis.schema.json",
+  "title": "AEGIS 360 Stage 3 Analysis Contracts",
+  "type": "object",
+  "definitions": {
+    "BoundingBoxPx": {
+      "type": "object",
+      "required": ["x_min", "y_min", "x_max", "y_max"],
+      "properties": {
+        "x_min": { "type": "number", "minimum": 0 },
+        "y_min": { "type": "number", "minimum": 0 },
+        "x_max": { "type": "number", "minimum": 0 },
+        "y_max": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "DetectionRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "frame_index",
+        "timestamp_sec",
+        "label",
+        "raw_label",
+        "confidence",
+        "method",
+        "model_name",
+        "bbox_px",
+        "notes"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "frame_index": { "type": "integer", "minimum": 0 },
+        "timestamp_sec": { "type": "number", "minimum": 0 },
+        "label": {
+          "type": "string",
+          "enum": ["person", "vehicle", "building", "flooded_area", "damage_indicator", "other"]
+        },
+        "raw_label": { "type": "string" },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "method": { "type": "string", "enum": ["model", "rule_based"] },
+        "model_name": { "type": "string" },
+        "bbox_px": { "$ref": "#/definitions/BoundingBoxPx" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "DamageObservation": {
+      "type": "object",
+      "required": [
+        "id",
+        "frame_index",
+        "category",
+        "severity",
+        "coverage_ratio",
+        "method",
+        "description"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "frame_index": { "type": "integer", "minimum": 0 },
+        "category": {
+          "type": "string",
+          "enum": ["flood_water_extent", "structural_damage", "road_obstruction", "other"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "moderate", "severe", "unknown"]
+        },
+        "coverage_ratio": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "method": { "type": "string", "enum": ["model", "rule_based"] },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

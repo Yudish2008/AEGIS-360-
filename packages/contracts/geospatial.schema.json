@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis360.local/contracts/geospatial.schema.json",
+  "title": "AEGIS 360 Stage 4 Geospatial Contracts",
+  "type": "object",
+  "definitions": {
+    "GeoPoint": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "additionalProperties": false
+    },
+    "GeoreferencedDetectionRecord": {
+      "type": "object",
+      "required": [
+        "detection_id",
+        "asset_id",
+        "analysis_id",
+        "frame_index",
+        "timestamp_sec",
+        "label",
+        "method",
+        "model_name",
+        "confidence",
+        "georef_status",
+        "location",
+        "uncertainty_m",
+        "missing_telemetry",
+        "projection_notes"
+      ],
+      "properties": {
+        "detection_id": { "type": "string" },
+        "asset_id": { "type": "string" },
+        "analysis_id": { "type": "string" },
+        "frame_index": { "type": "integer", "minimum": 0 },
+        "timestamp_sec": { "type": "number", "minimum": 0 },
+        "label": { "type": "string" },
+        "method": { "type": "string", "enum": ["model", "rule_based"] },
+        "model_name": { "type": "string" },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "georef_status": {
+          "type": "string",
+          "enum": ["georeferenced", "partial_orientation", "uncalibrated"]
+        },
+        "location": { "anyOf": [{ "$ref": "#/definitions/GeoPoint" }, { "type": "null" }] },
+        "uncertainty_m": { "type": ["number", "null"], "minimum": 0 },
+        "missing_telemetry": { "type": "array", "items": { "type": "string" } },
+        "projection_notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

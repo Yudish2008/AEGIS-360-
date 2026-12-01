@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis360.local/contracts/domain.schema.json",
+  "title": "AEGIS 360 Stage 2 Domain Contracts",
+  "type": "object",
+  "definitions": {
+    "GnssFix": {
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "altitude_m": { "type": "number" },
+        "horizontal_accuracy_m": { "type": "number", "minimum": 0 }
+      },
+      "required": ["lat", "lon"],
+      "additionalProperties": false
+    },
+    "CameraOrientation": {
+      "type": "object",
+      "properties": {
+        "yaw_deg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "pitch_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "roll_deg": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "additionalProperties": false
+    },
+    "CameraIntrinsics": {
+      "type": "object",
+      "properties": {
+        "focal_length_px": { "type": "number", "exclusiveMinimum": 0 },
+        "sensor_width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "principal_point_x": { "type": "number", "minimum": 0 },
+        "principal_point_y": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "MediaMetadata": {
+      "type": "object",
+      "required": ["source_type", "missing_fields", "metadata_status"],
+      "properties": {
+        "source_type": { "type": "string", "enum": ["uav", "satellite"] },
+        "captured_at_utc": { "type": ["string", "null"], "format": "date-time" },
+        "gnss": { "anyOf": [{ "$ref": "#/definitions/GnssFix" }, { "type": "null" }] },
+        "orientation": { "anyOf": [{ "$ref": "#/definitions/CameraOrientation" }, { "type": "null" }] },
+        "intrinsics": { "anyOf": [{ "$ref": "#/definitions/CameraIntrinsics" }, { "type": "null" }] },
+        "missing_fields": { "type": "array", "items": { "type": "string" } },
+        "metadata_status": { "type": "string", "enum": ["complete", "partial", "missing"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

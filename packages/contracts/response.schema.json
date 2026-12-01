@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis360.local/contracts/response.schema.json",
+  "title": "AEGIS 360 Stage 5 Advisory Response Contracts",
+  "type": "object",
+  "definitions": {
+    "WorkflowTraceStep": {
+      "type": "object",
+      "required": ["step_number", "step_name", "status", "inputs_used", "findings", "assumptions"],
+      "properties": {
+        "step_number": { "type": "integer", "minimum": 1 },
+        "step_name": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "partial"] },
+        "inputs_used": { "type": "array", "items": { "type": "string" } },
+        "findings": { "type": "array", "items": { "type": "string" } },
+        "assumptions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "ResponsePlanOption": {
+      "type": "object",
+      "required": [
+        "option_id",
+        "title",
+        "strategy_focus",
+        "priority_level",
+        "advisory_actions",
+        "evidence_refs",
+        "matched_resources",
+        "tradeoffs",
+        "assumptions",
+        "uncertainty_flags"
+      ],
+      "properties": {
+        "option_id": { "type": "string" },
+        "title": { "type": "string" },
+        "strategy_focus": { "type": "string" },
+        "priority_level": {
+          "type": "string",
+          "enum": ["high", "medium", "reconnaissance_first"]
+        },
+        "advisory_actions": { "type": "array", "items": { "type": "string" } },
+        "evidence_refs": { "type": "array", "items": { "type": "string" } },
+        "matched_resources": { "type": "array", "items": { "type": "string" } },
+        "tradeoffs": { "type": "array", "items": { "type": "string" } },
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "uncertainty_flags": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}
